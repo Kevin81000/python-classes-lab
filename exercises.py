@@ -1,29 +1,26 @@
-#Step 1
 class Game:
-
     def __init__(self):
         self.turn = 'X'
         self.tie = False
         self.winner = None
-        
         self.board = {
             'a1': None, 'b1': None, 'c1': None,
             'a2': None, 'b2': None, 'c2': None,
             'a3': None, 'b3': None, 'c3': None
         }
-        
-        #Step 2
+
     def play_game(self):
-        
-     print("Welcome to Tic-Tac-Toe! Let's start the game.")
-game_instance = Game()
-game_instance.play_game()
+        print("Welcome to Tic-Tac-Toe!")
+        while not (self.winner or self.tie):
+            self.render()
+            self.get_move()
+            self.check_for_winner()
+            self.check_for_tie()
+            if not (self.winner or self.tie):
+                self.switch_turn()
+        self.render()  # Final render to show game result
 
-
-#Step 3
-    
-def print_board(self):
-
+    def print_board(self):
         b = self.board
         print(f"""
             A   B   C
@@ -33,22 +30,57 @@ def print_board(self):
             ----------
         3)  {b['a3'] or ' '} | {b['b3'] or ' '} | {b['c3'] or ' '}
         """)
-    
-def print_message(self):
-        
+
+    def print_message(self):
         if self.tie:
             print("Tie game!")
         elif self.winner:
             print(f"{self.winner} wins the game!")
         else:
             print(f"It's player {self.turn}'s turn!")
-    
-def render(self):
-        
+
+    def render(self):
         self.print_board()
         self.print_message()
 
+    def get_move(self):
+        while True:
+            move = input(f"Enter a valid move (example: A1): ").lower()
+            if move in self.board and self.board[move] is None:
+                self.board[move] = self.turn
+                break
+            else:
+                print("Invalid move. Please choose an empty space (e.g., A1, B2).")
 
-#game_instance = Game()
-#game_instance.play_game()
+    def check_for_winner(self):
+        b = self.board
+        # Check rows
+        if b['a1'] and b['a1'] == b['b1'] == b['c1']:
+            self.winner = b['a1']
+        elif b['a2'] and b['a2'] == b['b2'] == b['c2']:
+            self.winner = b['a2']
+        elif b['a3'] and b['a3'] == b['b3'] == b['c3']:
+            self.winner = b['a3']
+        # Check columns
+        elif b['a1'] and b['a1'] == b['a2'] == b['a3']:
+            self.winner = b['a1']
+        elif b['b1'] and b['b1'] == b['b2'] == b['b3']:
+            self.winner = b['b1']
+        elif b['c1'] and b['c1'] == b['c2'] == b['c3']:
+            self.winner = b['c1']
+        # Check diagonals
+        elif b['a1'] and b['a1'] == b['b2'] == b['c3']:
+            self.winner = b['a1']
+        elif b['c1'] and b['c1'] == b['b2'] == b['a3']:
+            self.winner = b['c1']
 
+    def check_for_tie(self):
+        if not self.winner and all(value is not None for value in self.board.values()):
+            self.tie = True
+
+    def switch_turn(self):
+        self.turn = 'O' if self.turn == 'X' else 'X'
+
+if __name__ == "__main__":
+    game_instance = Game()
+    game_instance.play_game()
